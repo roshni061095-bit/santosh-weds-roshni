@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santosh &amp; Roshni | Wedding Invitation — 01.01.2027</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --cream: #fbf6ee;
+      --cream-soft: #f5ece0;
+      --blush: #f3dfd9;
+      --blush-deep: #dfb8ae;
+      --gold: #c69c53;
+      --gold-light: #e5c687;
+      --gold-dark: #97702e;
+      --maroon: #6e1623;
+      --maroon-dark: #490b15;
+      --maroon-soft: #8d2534;
+      --ink: #2c1619;
+      --ink-muted: #684b4f;
+      --white: #ffffff;
+
+      --font-script: "Great Vibes", cursive;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --shadow-soft: 0 14px 36px rgba(73, 11, 21, 0.08);
+      --shadow-gold: 0 12px 30px rgba(151, 112, 46, 0.18);
+      --radius-card: 20px;
+      --transition-smooth: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: rgba(198, 156, 83, 0.16);
+      padding: 0.12em 0.4em;
+      border-radius: 5px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* OPENING OVERLAY & WAX SEAL */
+    .opening-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background:
+        radial-gradient(circle at top, rgba(198, 156, 83, 0.22), transparent 55%),
+        linear-gradient(160deg, var(--maroon-dark) 0%, var(--maroon) 52%, #3a0911 100%);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .opening-overlay.opening-exit {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    .opening-backdrop-glow {
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 198, 135, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .envelope-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+      animation: fadeUpSlow 0.9s ease both;
+    }
+
+    .shree-ganeshaya {
+      font-family: var(--font-serif);
+      color: var(--gold-light);
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+    }
+
+    .shree-ganeshaya span {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--blush);
+      margin-top: 0.15rem;
+    }
+
+    .luxury-card-frame {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(243, 223, 217, 0.65), transparent 65%),
+        var(--cream);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 2rem 1.5rem 2.2rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .card-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--gold);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .card-corner.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; border-top-left-radius: 8px; }
+    .card-corner.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; border-top-right-radius: 8px; }
+    .card-corner.bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; border-bottom-left-radius: 8px; }
+    .card-corner.br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; border-bottom-right-radius: 8px; }
+
+    /* Uploaded Logo Medallion (White background preserved inside gold-rimmed frame) */
+    .logo-medallion {
+      width: 178px;
+      height: 178px;
+      margin: 0 auto 0.85rem;
+      padding: 0;
+      border-radius: 50%;
+      background: #f4f2ed;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 24px rgba(73, 11, 21, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-medallion img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.16);
+    }
+
+    .envelope-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .envelope-couple {
+      font-family: var(--font-script);
+      font-size: clamp(2.5rem, 8vw, 3.3rem);
+      font-weight: 400;
+      color: var(--maroon);
+      line-height: 1.15;
+      margin: 0.25rem 0;
+    }
+
+    .envelope-couple span {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.8rem;
+      color: var(--gold-dark);
+      margin: 0 0.2rem;
+    }
+
+    .envelope-date-line {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    /* Intertwined Italic SR Wax Seal */
+    .wax-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: radial-gradient(circle at 30% 30%, #9b2234, var(--maroon-dark) 75%);
+      box-shadow:
+        0 8px 18px rgba(73, 11, 21, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.25);
+      margin-bottom: 1rem;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      animation: pulseSeal 2.6s infinite ease-in-out;
+    }
+
+    .wax-seal:hover {
+      transform: scale(1.07);
+      box-shadow: 0 12px 24px rgba(110, 22, 35, 0.45);
+    }
+
+    .wax-seal-ring {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(229, 198, 135, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sr-intertwined-svg {
+      width: 44px;
+      height: 44px;
+      color: var(--gold-light);
+      overflow: visible;
+    }
+
+    .open-invite-btn {
+      display: block;
+      width: 100%;
+      padding: 0.9rem 1.25rem;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-soft) 100%);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition-smooth);
+    }
+
+    .open-invite-btn:hover {
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+      color: var(--maroon-dark);
+      transform: translateY(-2px);
+    }
+
+    /* FLOATING MUSIC BUTTON */
+    .music-fab {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(73, 11, 21, 0.94);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(8px);
+      transition: var(--transition-smooth);
+    }
+
+    .music-fab:hover {
+      transform: translateY(-2px);
+      background: var(--maroon);
+    }
+
+    .music-fab.playing .music-icon {
+      animation: spinNote 3s linear infinite;
+    }
+
+    /* NAVIGATION & SHARED LAYOUT */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1.5rem;
+      background: rgba(251, 246, 238, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(198, 156, 83, 0.28);
+    }
+
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--maroon);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.15rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--maroon);
+    }
+
+    .section {
+      padding: 4.5rem 1.25rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .container.narrow {
+      max-width: 780px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.75rem;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 600;
+      color: var(--maroon);
+      line-height: 1.15;
+    }
+
+    .section-subtitle {
+      max-width: 560px;
+      margin: 0.75rem auto 0;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .ornament-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    .ornament-line::before,
+    .ornament-line::after {
+      content: "";
+      width: 64px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .ornament-line::after {
+      background: linear-gradient(270deg, transparent, var(--gold));
+    }
+
+    .btn-gold {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-gold);
+      transition: var(--transition-smooth);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn-outline-gold {
+      padding: 0.7rem 1.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold-light);
+      background: transparent;
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--gold-light);
+      color: var(--maroon-dark);
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.25rem;
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(44, 22, 25, 0.42), rgba(44, 22, 25, 0.76)),
+        linear-gradient(180deg, rgba(73, 11, 21, 0.35) 0%, rgba(44, 22, 25, 0.85) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      color: var(--cream);
+      padding: 2.2rem 1.5rem;
+      border-radius: 24px;
+      background: rgba(44, 22, 25, 0.36);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(229, 198, 135, 0.35);
+    }
+
+    .hero-blessing {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--gold-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--blush);
+      font-weight: 500;
+    }
+
+    .hero-names {
+      font-family: var(--font-script);
+      font-size: clamp(3.4rem, 11vw, 5.6rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--white);
+      margin: 0.35rem 0;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-names .amp {
+      display: block;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--gold-light);
+      line-height: 1;
+      margin: 0.15rem 0;
+    }
+
+    .gold-divider {
+      color: var(--gold-light);
+      margin: 0.75rem 0;
+      font-size: 1rem;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--cream-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    /* SAVE THE DATE & COUNTDOWN */
+    .save-date-section {
+      background: linear-gradient(180deg, var(--cream) 0%, var(--blush) 100%);
+    }
+
+    .save-date-card {
+      background: var(--cream);
+      border: 1px solid rgba(198, 156, 83, 0.45);
+      border-radius: var(--radius-card);
+      padding: 2.25rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .date-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .date-box {
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      background: var(--cream-soft);
+      border: 1px solid rgba(198, 156, 83, 0.25);
+      min-width: 230px;
+    }
+
+    .date-box.featured-date {
+      background: linear-gradient(145deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      color: var(--cream);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .date-label {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      opacity: 0.85;
+    }
+
+    .date-value {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin: 0.2rem 0;
+    }
+
+    .featured-date .date-value {
+      color: var(--gold-light);
+    }
+
+    .date-sub {
+      font-size: 0.88rem;
+    }
+
+    .save-date-note {
+      margin: 1.5rem auto 2rem;
+      max-width: 580px;
+      color: var(--ink-muted);
+    }
+
+    .countdown-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--maroon);
+      margin-bottom: 1rem;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(68px, 1fr));
+      gap: 0.75rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .count-tile {
+      background: var(--white);
+      border: 1px solid rgba(198, 156, 83, 0.45);
+      border-radius: 14px;
+      padding: 0.9rem 0.5rem;
+      box-shadow: 0 6px 18px rgba(73, 11, 21, 0.05);
+    }
+
+    .count-num {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 5vw, 2.3rem);
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.1;
+    }
+
+    .count-unit {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .countdown-status {
+      margin-top: 0.85rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--maroon);
+      font-size: 1.1rem;
+    }
+
+    /* INVITATION MESSAGE */
+    .invite-message-section {
+      background: var(--cream);
+    }
+
+    .parchment-card {
+      position: relative;
+      background:
+        radial-gradient(circle at top, rgba(243, 223, 217, 0.55), transparent 65%),
+        var(--cream-soft);
+      border: 1px solid rgba(198, 156, 83, 0.5);
+      border-radius: var(--radius-card);
+      padding: 3rem 1.75rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .blessing-top {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .invite-heading {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      color: var(--maroon);
+    }
+
+    .invite-body {
+      max-width: 560px;
+      margin: 1rem auto;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--ink);
+    }
+
+    .invite-parents {
+      font-family: var(--font-script);
+      font-size: 2.6rem;
+      color: var(--maroon);
+      line-height: 1.15;
+      margin: 0.75rem 0;
+    }
+
+    .invite-parents span {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--gold-dark);
+    }
+
+    .invite-signature {
+      margin-top: 1.5rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--ink-muted);
+    }
+
+    .invite-signature span {
+      display: block;
+      font-style: normal;
+      font-weight: 600;
+      color: var(--maroon);
+      margin-top: 0.2rem;
+    }
+
+    /* EVENT CARDS */
+    .events-section {
+      background: var(--cream-soft);
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .event-card {
+      background: var(--cream);
+      border: 1px solid rgba(198, 156, 83, 0.4);
+      border-radius: var(--radius-card);
+      padding: 1.85rem 1.35rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition-smooth);
+    }
+
+    .event-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+    }
+
+    .event-card-featured {
+      background: linear-gradient(165deg, var(--maroon-dark) 0%, var(--maroon) 100%);
+      color: var(--cream);
+      border-color: var(--gold);
+    }
+
+    .event-badge {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: rgba(198, 156, 83, 0.16);
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+
+    .gold-badge {
+      background: rgba(229, 198, 135, 0.2);
+      color: var(--gold-light);
+    }
+
+    .event-name {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      color: var(--maroon);
+      margin-bottom: 0.35rem;
+    }
+
+    .event-card-featured .event-name {
+      color: var(--gold-light);
+    }
+
+    .event-date {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .event-time {
+      color: var(--gold-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin: 0.25rem 0 0.9rem;
+    }
+
+    .event-card-featured .event-time {
+      color: var(--blush);
+    }
+
+    .event-venue {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      padding: 0.7rem;
+      border-radius: 12px;
+      background: rgba(198, 156, 83, 0.09);
+      margin-bottom: 0.9rem;
+    }
+
+    .event-card-featured .event-venue {
+      color: var(--cream-soft);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .event-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .event-card-featured .event-desc {
+      color: var(--blush);
+    }
+
+    /* COUPLE GALLERY */
+    .gallery-section {
+      background: var(--cream);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(198, 156, 83, 0.35);
+      box-shadow: var(--shadow-soft);
+      aspect-ratio: 4 / 3;
+    }
+
+    .gallery-tall {
+      aspect-ratio: 3 / 4;
+    }
+
+    .gallery-wide {
+      grid-column: span 2;
+      aspect-ratio: 16 / 9;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item figcaption {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 1.5rem 1rem 0.75rem;
+      background: linear-gradient(transparent, rgba(44, 22, 25, 0.78));
+      color: var(--cream);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+
+    /* VENUE & GOOGLE MAPS */
+    .venue-section {
+      background: var(--cream-soft);
+    }
+
+    .venue-card {
+      background: var(--cream);
+      border: 1px solid rgba(198, 156, 83, 0.45);
+      border-radius: var(--radius-card);
+      padding: 2.25rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .venue-place {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      color: var(--maroon);
+    }
+
+    .venue-address {
+      margin: 0.5rem auto 1.4rem;
+      color: var(--ink-muted);
+      font-size: 1rem;
+    }
+
+    .map-frame-wrap {
+      margin-top: 1.75rem;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(198, 156, 83, 0.5);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .map-frame-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 310px;
+      border: 0;
+    }
+
+    /* RSVP WITH WHATSAPP */
+    .rsvp-section {
+      background: var(--cream);
+    }
+
+    .rsvp-card {
+      background: var(--cream-soft);
+      border: 1px solid rgba(198, 156, 83, 0.45);
+      border-radius: var(--radius-card);
+      padding: 2.25rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1rem;
+    }
+
+    .form-row .form-group {
+      margin-bottom: 0;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--maroon);
+      margin-bottom: 0.4rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border-radius: 12px;
+      border: 1px solid rgba(198, 156, 83, 0.5);
+      background: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      color: var(--ink);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--maroon);
+      box-shadow: 0 0 0 3px rgba(110, 22, 35, 0.1);
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.95rem 1.5rem;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1b7f4c 0%, #125c36 100%);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(18, 92, 54, 0.25);
+      transition: var(--transition-smooth);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    /* THANK YOU & CLOSING SCREEN */
+    .thank-you-section {
+      background: var(--cream-soft);
+    }
+
+    .thank-you-card {
+      background: linear-gradient(145deg, var(--blush) 0%, var(--cream) 100%);
+      border: 1px solid rgba(198, 156, 83, 0.45);
+      border-radius: var(--radius-card);
+      padding: 2.75rem 1.75rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .thank-you-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+      color: var(--maroon);
+    }
+
+    .thank-you-text {
+      max-width: 580px;
+      margin: 1rem auto 0;
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      color: var(--ink);
+    }
+
+    .closing-footer {
+      background:
+        radial-gradient(circle at top, rgba(198, 156, 83, 0.2), transparent 60%),
+        linear-gradient(160deg, var(--maroon-dark) 0%, #2c060d 100%);
+      color: var(--cream);
+      padding: 4.5rem 1.25rem 5.5rem;
+      text-align: center;
+    }
+
+    .closing-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle at 30% 30%, #9b2234, var(--maroon-dark) 75%);
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .closing-blessing {
+      font-family: var(--font-serif);
+      color: var(--gold-light);
+      font-size: 1.15rem;
+    }
+
+    .closing-names {
+      font-family: var(--font-script);
+      font-size: clamp(2.8rem, 8vw, 4rem);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.15;
+      margin: 0.25rem 0 0.5rem;
+    }
+
+    .closing-date {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--gold-light);
+    }
+
+    .closing-loc {
+      font-size: 0.9rem;
+      color: var(--blush);
+      margin: 0.25rem 0 1.75rem;
+    }
+
+    /* SCROLL REVEAL & KEYFRAMES */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUpSlow {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    @keyframes spinNote {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 767px) {
+      .date-divider-vert { display: none; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-tall, .gallery-wide { grid-column: span 1; aspect-ratio: 4 / 3; }
+    }
+
+    @media (min-width: 768px) {
+      .section { padding: 5.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1, 2 & 3. OPENING SCREEN, LOGO, WAX SEAL & ENTRY CTA -->
+  <div id="opening-overlay" class="opening-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Envelope">
+    <div class="opening-backdrop-glow"></div>
+
+    <div class="envelope-stage">
+      <p class="shree-ganeshaya">|| श्री गणेशाय नमः ||<br /><span>Shree Ganeshaya Namah</span></p>
+
+      <div class="luxury-card-frame">
+        <div class="card-corner tl"></div>
+        <div class="card-corner tr"></div>
+        <div class="card-corner bl"></div>
+        <div class="card-corner br"></div>
+
+        <!-- Uploaded SR Logo placed cleanly on white medallion background -->
+        <div class="logo-medallion">
+          <img src="assets/images/sr-monogram-logo.png" alt="Santosh and Roshni SR Monogram Logo" />
+        </div>
+
+        <p class="envelope-kicker">2 hearts One love story</p>
+        <h1 class="envelope-couple">Santosh <span>&amp;</span> Roshni</h1>
+        <p class="envelope-date-line">31 December 2026 &bull; 1 January 2027</p>
+
+        <!-- Intertwined Italic SR Wax Seal -->
+        <button
+          type="button"
+          id="wax-seal-btn"
+          class="wax-seal"
+          aria-label="Wax Seal — Tap to open our wedding invitation"
+        >
+          <span class="wax-seal-ring">
+            <svg viewBox="0 0 64 64" class="sr-intertwined-svg" aria-hidden="true">
+              <text x="23" y="40" text-anchor="middle" font-family="'Great Vibes', 'Cormorant Garamond', cursive" font-style="italic" font-size="38" fill="currentColor">S</text>
+              <text x="41" y="43" text-anchor="middle" font-family="'Great Vibes', 'Cormorant Garamond', cursive" font-style="italic" font-size="38" fill="currentColor">R</text>
+              <path d="M16 45 C26 52, 38 52, 48 44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" id="open-invitation-btn" class="open-invite-btn">
+          Tap to open our wedding invitation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Music Control Button (Jashn-E-Bahaaraa) -->
+  <button
+    type="button"
+    id="music-toggle-btn"
+    class="music-fab hidden"
+    aria-label="Play or pause Jashn-E-Bahaaraa background music"
+    title="Jashn-E-Bahaaraa (Jodhaa Akbar • A. R. Rahman • Javed Ali)"
+  >
+    <span class="music-icon" id="music-icon">&#9835;</span>
+    <span class="music-label" id="music-label">Music Off</span>
+  </button>
+
+  <!-- Direct GitHub Repository Audio Path -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/music/jashn-e-bahaaraa.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- MAIN WEDDING INVITATION EXPERIENCE -->
+  <main id="wedding-main" class="wedding-main hidden">
+    <nav class="top-nav" aria-label="Invitation Sections">
+      <a href="#welcome" class="nav-brand">S &amp; R</a>
+      <div class="nav-links">
+        <a href="#save-the-date">Date</a>
+        <a href="#events">Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#venue">Venue</a>
+        <a href="#rsvp">RSVP</a>
+      </div>
+    </nav>
+
+    <!-- 4. ROMANTIC WELCOME SCREEN -->
+    <section id="welcome" class="hero-section">
+      <div class="hero-media">
+        <!-- REPLACE IMAGE: assets/images/hero-couple.jpg -->
+        <img
+          src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1600&q=80"
+          alt="Santosh and Roshni romantic portrait"
+          class="hero-img"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="hero-content reveal">
+        <p class="hero-blessing">|| श्री गणेशाय नमः ||</p>
+        <p class="hero-eyebrow">The Sacred Union Of</p>
+        <h2 class="hero-names">
+          Santosh
+          <span class="amp">&amp;</span>
+          Roshni
+        </h2>
+        <div class="gold-divider"><span>&#10022;</span></div>
+        <p class="hero-tagline">2 hearts One love story</p>
+        <a href="#save-the-date" class="btn-gold">Explore Invitation</a>
+      </div>
+    </section>
+
+    <!-- 5 & 6. SAVE THE DATE + LIVE COUNTDOWN -->
+    <section id="save-the-date" class="section save-date-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Mark Your Calendar</p>
+          <h2 class="section-title">Save The Date</h2>
+          <div class="ornament-line"><span>&#10047;</span></div>
+        </div>
+
+        <div class="save-date-card reveal">
+          <div class="date-highlights">
+            <div class="date-box">
+              <span class="date-label">Engagement, Sangeet &amp; Haldi</span>
+              <strong class="date-value">31 Dec 2026</strong>
+              <span class="date-sub">Thursday</span>
+            </div>
+            <div class="date-divider-vert"></div>
+            <div class="date-box featured-date">
+              <span class="date-label">Wedding Ceremony</span>
+              <strong class="date-value">1 Jan 2027</strong>
+              <span class="date-sub">Friday &bull; 5:27 PM</span>
+            </div>
+          </div>
+
+          <p class="save-date-note">
+            Celebrations hosted at <strong>Plot No : 12, Beside MTDC Hotel, Sector - 12, Kharghar, Navi Mumbai 410 210</strong>. We warmly await your presence and blessings.
+          </p>
+
+          <div class="countdown-wrapper" aria-live="polite">
+            <p class="countdown-title">Counting Down To The Wedding Muhurat</p>
+            <div class="countdown-grid" id="countdown-grid">
+              <div class="count-tile">
+                <span class="count-num" id="cd-days">00</span>
+                <span class="count-unit">Days</span>
+              </div>
+              <div class="count-tile">
+                <span class="count-num" id="cd-hours">00</span>
+                <span class="count-unit">Hours</span>
+              </div>
+              <div class="count-tile">
+                <span class="count-num" id="cd-minutes">00</span>
+                <span class="count-unit">Minutes</span>
+              </div>
+              <div class="count-tile">
+                <span class="count-num" id="cd-seconds">00</span>
+                <span class="count-unit">Seconds</span>
+              </div>
+            </div>
+            <p id="countdown-status" class="countdown-status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WEDDING INVITATION MESSAGE -->
+    <section id="invitation-message" class="section invite-message-section">
+      <div class="container narrow">
+        <div class="parchment-card reveal">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+
+          <p class="blessing-top">With The Divine Blessings Of Lord Ganesha &amp; Our Elders</p>
+          <h2 class="invite-heading">Cordial Invitation</h2>
+          <div class="ornament-line"><span>&#10047;</span></div>
+
+          <p class="invite-body">
+            With immense joy and gratitude in our hearts, we invite you to share in the happiness as
+          </p>
+          <p class="invite-parents">
+            <strong>Santosh</strong><br />
+            <span>&amp;</span><br />
+            <strong>Roshni</strong>
+          </p>
+          <p class="invite-body">
+            begin a lifelong journey of love, togetherness, and sacred vows. Your presence, warmth, and blessings are the greatest gift we could ask for as we celebrate together.
+          </p>
+          <p class="invite-signature">With love &amp; warm regards,<br /><span>The Families of Santosh &amp; Roshni</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ENGAGEMENT, SANGEET, HALDI & WEDDING EVENT CARDS -->
+    <section id="events" class="section events-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Sacred Ceremonies &amp; Festivities</p>
+          <h2 class="section-title">Wedding Celebrations</h2>
+          <div class="ornament-line"><span>&#10047;</span></div>
+        </div>
+
+        <div class="events-grid">
+          <article class="event-card reveal">
+            <div class="event-badge">Morning Ceremony</div>
+            <h3 class="event-name">Engagement</h3>
+            <p class="event-date">Thursday, 31 December 2026</p>
+            <p class="event-time">Morning &bull; 8:26 AM Onwards</p>
+            <p class="event-venue">
+              Plot No : 12, Beside MTDC Hotel, Sector - 12,<br />
+              Kharghar, Navi Mumbai 410 210
+            </p>
+            <p class="event-desc">
+              A joyous morning of rings, blessings, and family togetherness marking the formal betrothal of Santosh &amp; Roshni.
+            </p>
+          </article>
+
+          <article class="event-card reveal">
+            <div class="event-badge">Evening Music &amp; Dance</div>
+            <h3 class="event-name">Sangeet</h3>
+            <p class="event-date">Thursday, 31 December 2026</p>
+            <p class="event-time">Evening &bull; 5:00 PM Onwards</p>
+            <p class="event-venue">
+              Plot No : 12, Beside MTDC Hotel, Sector - 12,<br />
+              Kharghar, Navi Mumbai 410 210
+            </p>
+            <p class="event-desc">
+              A lively evening of melodies, dance performances, and joyful celebration bringing loved ones together.
+            </p>
+          </article>
+
+          <article class="event-card reveal">
+            <div class="event-badge">Evening Festivity</div>
+            <h3 class="event-name">Haldi Ceremony</h3>
+            <p class="event-date">Thursday, 31 December 2026</p>
+            <p class="event-time">Evening &bull; 7:00 PM Onwards</p>
+            <p class="event-venue">
+              Plot No : 12, Beside MTDC Hotel, Sector - 12,<br />
+              Kharghar, Navi Mumbai 410 210
+            </p>
+            <p class="event-desc">
+              Bask in golden hues of turmeric, marigold petals, laughter, and warm blessings for the couple.
+            </p>
+          </article>
+
+          <article class="event-card event-card-featured reveal">
+            <div class="event-badge gold-badge">Auspicious Muhurat</div>
+            <h3 class="event-name">Wedding Ceremony</h3>
+            <p class="event-date">Friday, 1 January 2027</p>
+            <p class="event-time">5:27 PM</p>
+            <p class="event-venue">
+              Plot No : 12, Beside MTDC Hotel, Sector - 12,<br />
+              Kharghar, Navi Mumbai 410 210
+            </p>
+            <p class="event-desc">
+              Join us at the sacred mandap as Santosh and Roshni tie the knot and begin the new year as life partners.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. COUPLE PHOTO GALLERY -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Moments Captured In Time</p>
+          <h2 class="section-title">Couple Gallery</h2>
+          <div class="ornament-line"><span>&#10047;</span></div>
+          <p class="section-subtitle">
+            Replace these placeholder photos with your portraits inside <code>assets/images/</code>.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item gallery-tall reveal">
+            <!-- REPLACE IMAGE: assets/images/couple-1.jpg -->
+            <img
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80"
+              alt="Santosh and Roshni holding hands"
+              loading="lazy"
+            />
+            <figcaption>Golden Hour Serenity</figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal">
+            <!-- REPLACE IMAGE: assets/images/couple-2.jpg -->
+            <img
+              src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=80"
+              alt="Santosh and Roshni smiling together"
+              loading="lazy"
+            />
+            <figcaption>Every Smile With You</figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal">
+            <!-- REPLACE IMAGE: assets/images/couple-3.jpg -->
+            <img
+              src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80"
+              alt="Romantic walk at sunset"
+              loading="lazy"
+            />
+            <figcaption>Walking Into Forever</figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-wide reveal">
+            <!-- REPLACE IMAGE: assets/images/couple-4.jpg -->
+            <img
+              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80"
+              alt="Couple celebration portrait"
+              loading="lazy"
+            />
+            <figcaption>Our Favorite Chapter Begins</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. WEDDING VENUE SECTION WITH GOOGLE MAPS DIRECTIONS -->
+    <section id="venue" class="section venue-section">
+      <div class="container narrow">
+        <div class="section-header reveal">
+          <p class="section-kicker">Location &amp; Directions</p>
+          <h2 class="section-title">Wedding Venue</h2>
+          <div class="ornament-line"><span>&#10047;</span></div>
+        </div>
+
+        <div class="venue-card reveal">
+          <h3 class="venue-place">Kharghar Celebrations Venue</h3>
+          <p class="venue-address">
+            Plot No : 12, Beside MTDC Hotel, Sector - 12,<br />
+            Kharghar, Navi Mumbai 410 210
+          </p>
+
+          <div class="venue-actions">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Plot+No+12+Beside+MTDC+Hotel+Sector+12+Kharghar+Navi+Mumbai+410210"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-gold"
+            >
+              Open in Google Maps
+            </a>
+          </div>
+
+          <div class="map-frame-wrap">
+            <iframe
+              title="Wedding Venue Map — Kharghar, Navi Mumbai"
+              src="https://www.google.com/maps?q=Plot+No+12,+Beside+MTDC+Hotel,+Sector+-+12,+Kharghar,+Navi+Mumbai+410210&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. RSVP SECTION WITH WHATSAPP CONFIRMATION -->
+    <section id="rsvp" class="section rsvp-section">
+      <div class="container narrow">
+        <div class="section-header reveal">
+          <p class="section-kicker">Kindly Respond</p>
+          <h2 class="section-title">RSVP</h2>
+          <div class="ornament-line"><span>&#10047;</span></div>
+          <p class="section-subtitle">
+            Please share your details below to send your confirmation directly via WhatsApp.
+          </p>
+        </div>
+
+        <form id="rsvp-form" class="rsvp-card reveal">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guest-name">Your Full Name *</label>
+              <input
+                type="text"
+                id="guest-name"
+                name="guestName"
+                placeholder="e.g., Aarav & Family"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="guest-count">Number of Guests *</label>
+              <select id="guest-count" name="guestCount" required>
+                <option value="1 Guest">1 Guest</option>
+                <option value="2 Guests" selected>2 Guests</option>
+                <option value="3 Guests">3 Guests</option>
+                <option value="4 Guests">4 Guests</option>
+                <option value="5+ Guests (Family)">5+ Guests (Family)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guest-attendance">Will You Join Us? *</label>
+              <select id="guest-attendance" name="attendance" required>
+                <option value="Joyfully Attending">Joyfully Attending</option>
+                <option value="Will Join For Wedding">Will Join For Wedding (1 Jan)</option>
+                <option value="Sending Blessings (Unable to Attend)">Sending Blessings (Unable to Attend)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="guest-events">Functions Attending</label>
+              <select id="guest-events" name="events">
+                <option value="All Ceremonies (Engagement, Sangeet, Haldi & Wedding)">All Ceremonies (31 Dec &amp; 1 Jan)</option>
+                <option value="31 Dec — Engagement, Sangeet & Haldi">31 Dec — Engagement, Sangeet &amp; Haldi</option>
+                <option value="1 Jan — Wedding Ceremony (5:27 PM)">1 Jan — Wedding Ceremony (5:27 PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="guest-blessing">Wishes For Santosh &amp; Roshni (Optional)</label>
+            <textarea
+              id="guest-blessing"
+              name="blessing"
+              rows="3"
+              placeholder="Write a warm blessing or note for the couple..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-whatsapp">
+            <span class="wa-icon">&#9993;</span>
+            Confirm RSVP on WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 13. PERSONAL THANK-YOU MESSAGE -->
+    <section id="thank-you" class="section thank-you-section">
+      <div class="container narrow">
+        <div class="thank-you-card reveal">
+          <p class="section-kicker">From Our Hearts To Yours</p>
+          <h2 class="thank-you-title">Thank You, Dear Family &amp; Friends</h2>
+          <div class="ornament-line"><span>&#10047;</span></div>
+          <p class="thank-you-text">
+            Every moment of our journey has been brighter because of your love, encouragement, and prayers. Thank you for traveling, celebrating, and blessing us as we step into marriage together. Your presence means the world to us.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. ELEGANT CLOSING SCREEN -->
+    <footer class="closing-footer">
+      <div class="closing-inner">
+        <div class="closing-seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="sr-intertwined-svg">
+            <text x="23" y="40" text-anchor="middle" font-family="'Great Vibes', 'Cormorant Garamond', cursive" font-style="italic" font-size="38" fill="currentColor">S</text>
+            <text x="41" y="43" text-anchor="middle" font-family="'Great Vibes', 'Cormorant Garamond', cursive" font-style="italic" font-size="38" fill="currentColor">R</text>
+          </svg>
+        </div>
+        <p class="closing-blessing">|| श्री गणेशाय नमः ||</p>
+        <h2 class="closing-names">Santosh &amp; Roshni</h2>
+        <p class="closing-date">Wedding Ceremony &bull; 1 January 2027 at 5:27 PM</p>
+        <p class="closing-loc">Plot No : 12, Beside MTDC Hotel, Sector - 12, Kharghar, Navi Mumbai</p>
+        <button type="button" id="back-to-top-btn" class="btn-outline-gold">
+          Back To Top
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // WhatsApp number configured for RSVP confirmations (India +91 7400175104)
+    const WHATSAPP_PHONE_NUMBER = "917400175104";
+
+    // Wedding Target: 1 January 2027 at 5:27 PM IST (+05:30)
+    const WEDDING_TARGET_MS = new Date("2027-01-01T17:27:00+05:30").getTime();
+
+    let synthTimer = null;
+    let synthCtx = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initOpeningInvitation();
+      initMusicPlayer();
+      initCountdown();
+      initScrollReveal();
+      initRsvpForm();
+      initBackToTop();
+    });
+
+    function playFluteFallbackLoop() {
+      stopFluteFallbackLoop();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+
+      synthCtx = new AudioCtx();
+      if (synthCtx.state === "suspended") {
+        synthCtx.resume().catch(() => {});
+      }
+
+      // Gentle melodic phrase inspired by Jashn-E-Bahaaraa
+      const notes = [
+        { freq: 587.33, dur: 0.55 }, // D5
+        { freq: 659.25, dur: 0.45 }, // E5
+        { freq: 783.99, dur: 0.75 }, // G5
+        { freq: 880.00, dur: 0.65 }, // A5
+        { freq: 783.99, dur: 0.55 }, // G5
+        { freq: 659.25, dur: 0.55 }, // E5
+        { freq: 587.33, dur: 0.85 }, // D5
+        { freq: 523.25, dur: 0.70 }  // C5
+      ];
+
+      let idx = 0;
+
+      function triggerNote() {
+        if (!synthCtx) return;
+        const n = notes[idx % notes.length];
+        idx++;
+
+        const now = synthCtx.currentTime;
+        const osc = synthCtx.createOscillator();
+        const gain = synthCtx.createGain();
+        const vibrato = synthCtx.createOscillator();
+        const vibratoGain = synthCtx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(n.freq, now);
+
+        vibrato.type = "sine";
+        vibrato.frequency.setValueAtTime(5.2, now);
+        vibratoGain.gain.setValueAtTime(4.5, now);
+        vibrato.connect(vibratoGain);
+        vibratoGain.connect(osc.frequency);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.055, now + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.dur);
+
+        osc.connect(gain);
+        gain.connect(synthCtx.destination);
+
+        osc.start(now);
+        vibrato.start(now);
+        osc.stop(now + n.dur + 0.03);
+        vibrato.stop(now + n.dur + 0.03);
+
+        synthTimer = setTimeout(triggerNote, n.dur * 1000);
+      }
+
+      triggerNote();
+    }
+
+    function stopFluteFallbackLoop() {
+      if (synthTimer) {
+        clearTimeout(synthTimer);
+        synthTimer = null;
+      }
+      if (synthCtx) {
+        synthCtx.close().catch(() => {});
+        synthCtx = null;
+      }
+    }
+
+    function startAudio() {
+      const audio = document.getElementById("bg-music");
+      if (!audio) return;
+      audio.volume = 0.55;
+
+      audio.play()
+        .then(() => {
+          stopFluteFallbackLoop();
+          updateMusicUI(true);
+        })
+        .catch(() => {
+          playFluteFallbackLoop();
+          updateMusicUI(true);
+        });
+    }
+
+    function pauseAudio() {
+      const audio = document.getElementById("bg-music");
+      if (audio && !audio.paused) {
+        audio.pause();
+      }
+      stopFluteFallbackLoop();
+      updateMusicUI(false);
+    }
+
+    function initOpeningInvitation() {
+      const overlay = document.getElementById("opening-overlay");
+      const mainContent = document.getElementById("wedding-main");
+      const musicBtn = document.getElementById("music-toggle-btn");
+      const sealBtn = document.getElementById("wax-seal-btn");
+      const openBtn = document.getElementById("open-invitation-btn");
+
+      let isOpened = false;
+
+      function openInvitation() {
+        if (isOpened) return;
+        isOpened = true;
+
+        overlay.classList.add("opening-exit");
+        mainContent.classList.remove("hidden");
+        musicBtn.classList.remove("hidden");
+
+        startAudio();
+
+        setTimeout(() => {
+          overlay.classList.add("hidden");
+          triggerVisibleReveals();
+        }, 850);
+      }
+
+      sealBtn?.addEventListener("click", openInvitation);
+      openBtn?.addEventListener("click", openInvitation);
+    }
+
+    function updateMusicUI(isPlaying) {
+      const btn = document.getElementById("music-toggle-btn");
+      const label = document.getElementById("music-label");
+      if (!btn || !label) return;
+
+      if (isPlaying) {
+        btn.classList.add("playing");
+        label.textContent = "Music On";
+      } else {
+        btn.classList.remove("playing");
+        label.textContent = "Music Off";
+      }
+    }
+
+    function initMusicPlayer() {
+      const toggleBtn = document.getElementById("music-toggle-btn");
+      const audio = document.getElementById("bg-music");
+      if (!toggleBtn || !audio) return;
+
+      toggleBtn.addEventListener("click", () => {
+        const isCurrentlyOn = toggleBtn.classList.contains("playing");
+        if (isCurrentlyOn) {
+          pauseAudio();
+        } else {
+          startAudio();
+        }
+      });
+    }
+
+    function padTwo(num) {
+      return String(Math.max(0, num)).padStart(2, "0");
+    }
+
+    function initCountdown() {
+      const daysEl = document.getElementById("cd-days");
+      const hoursEl = document.getElementById("cd-hours");
+      const minutesEl = document.getElementById("cd-minutes");
+      const secondsEl = document.getElementById("cd-seconds");
+      const statusEl = document.getElementById("countdown-status");
+
+      function tick() {
+        const diff = WEDDING_TARGET_MS - Date.now();
+
+        if (diff <= 0) {
+          daysEl.textContent = "00";
+          hoursEl.textContent = "00";
+          minutesEl.textContent = "00";
+          secondsEl.textContent = "00";
+          if (statusEl) {
+            statusEl.textContent = "The auspicious wedding festivities have begun!";
+          }
+          return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        daysEl.textContent = padTwo(days);
+        hoursEl.textContent = padTwo(hours);
+        minutesEl.textContent = padTwo(minutes);
+        secondsEl.textContent = padTwo(seconds);
+
+        if (statusEl) {
+          statusEl.textContent = "1 January 2027 • 5:27 PM • Kharghar, Navi Mumbai";
+        }
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function triggerVisibleReveals() {
+      const items = document.querySelectorAll(".reveal");
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+
+      items.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < viewportHeight * 0.92) {
+          el.classList.add("visible");
+        }
+      });
+    }
+
+    function initScrollReveal() {
+      const items = document.querySelectorAll(".reveal");
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        items.forEach((el) => observer.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add("visible"));
+      }
+    }
+
+    function initRsvpForm() {
+      const form = document.getElementById("rsvp-form");
+      if (!form) return;
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("guest-name")?.value.trim() || "Guest";
+        const count = document.getElementById("guest-count")?.value || "1 Guest";
+        const attendance = document.getElementById("guest-attendance")?.value || "Attending";
+        const events = document.getElementById("guest-events")?.value || "Wedding Ceremony";
+        const blessing = document.getElementById("guest-blessing")?.value.trim() || "";
+
+        const lines = [
+          "Namaste Santosh & Roshni!",
+          "",
+          "Wedding RSVP Confirmation (01.01.2027):",
+          `• Name: ${name}`,
+          `• Guests: ${count}`,
+          `• Status: ${attendance}`,
+          `• Functions: ${events}`,
+        ];
+
+        if (blessing) {
+          lines.push(`• Blessing/Note: ${blessing}`);
+        }
+
+        const encodedText = encodeURIComponent(lines.join("\n"));
+        const cleanPhone = WHATSAPP_PHONE_NUMBER.replace(/\D/g, "");
+        const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodedText}`;
+
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    function initBackToTop() {
+      const topBtn = document.getElementById("back-to-top-btn");
+      topBtn?.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  </script>
+</body>
+</html>
